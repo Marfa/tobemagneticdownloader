@@ -1,0 +1,104 @@
+{
+  "name": "tobemagneticdownloader",
+  "version": "1.0.0",
+  "description": "To Be Magnetic Downloader — save lesson audio from login.tobemagnetic.com (Windows and macOS)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/generate-icons.js",
+    "predist": "npm run sync:locale && npm run icons",
+    "predist:win": "npm run predist",
+    "predist:mac": "npm run predist",
+    "predist:all": "npm run predist",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac --arm64",
+    "dist:all": "electron-builder --win --x64 --mac --arm64",
+    "sync:locale": "node scripts/sync-locale-data.js",
+    "check:i18n": "node scripts/check-i18n-parity.js",
+    "test:auth": "electron scripts/test-auth.js"
+  },
+  "author": "Marfa",
+  "license": "CC-BY-NC-SA-4.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Marfa/tobemagneticdownloader.git"
+  },
+  "homepage": "https://github.com/Marfa/tobemagneticdownloader",
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1",
+    "icon-gen": "^3.0.1"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cheerio": "^1.0.0",
+    "http-cookie-agent": "^6.0.8",
+    "socks-proxy-agent": "^8.0.5",
+    "tough-cookie": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.marfa.tobemagneticdownloader",
+    "productName": "To Be Magnetic Downloader",
+    "icon": "assets/icons/icon.png",
+    "directories": {
+      "output": "release-build"
+    },
+    "mac": {
+      "icon": "assets/icons/icon.icns",
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "ToBeMagnetic-Downloader-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "To Be Magnetic Downloader ${version}"
+    },
+    "win": {
+      "icon": "assets/icons/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "ToBeMagnetic-Downloader-${version}-win-x64-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ToBeMagnetic-Downloader-Setup-${version}.exe"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!assets/icons/_generated/**"
+    ]
+  }
+}
